@@ -14,11 +14,11 @@ export const Categories: Record<Category, string> = {
   audiobooks: "Аудиокниги",
 };
 
-export function isCategoriesKey(
-  value: string
-): value is keyof typeof Categories {
+export const isCategoriesKey = (
+  value: string,
+): value is keyof typeof Categories => {
   return Object.keys(Categories).includes(value);
-}
+};
 
 export const getTitle = (key: string) => {
   if (isCategoriesKey(key)) {
@@ -36,36 +36,39 @@ export const MonthResults = ({
   handleBack: () => void;
 }) => {
   const currentMonth: MonthProps = DB.filter(
-    (month) => month.month === selectedMonth
+    (month) => month.month === selectedMonth,
   )[0];
 
   return (
-    <div>
+    <div className="result">
       <div className="back-button" onClick={handleBack}>
         Назад
       </div>
       {currentMonth !== undefined ? (
         <>
           <h2>{currentMonth.month}</h2>
-          {Object.entries(currentMonth.content).map(([key, values]) =>
-            values.length ? (
-              <div>
-                <h3>{getTitle(key)}</h3>
-                {values.map((value) =>
-                  typeof value === "string" ? (
-                    <p key={value}>{value}</p>
-                  ) : (
-                    <p
-                      key={value.title}
-                      className={clsx(value.perfect && "perfect")}
-                    >
-                      {value.title}
-                    </p>
-                  )
-                )}
-              </div>
-            ) : null
-          )}
+          {Object.keys(currentMonth.content)
+            .sort()
+            .map((key) => {
+              const values = currentMonth.content[key as Category];
+              return values?.length ? (
+                <div>
+                  <h3>{getTitle(key)}</h3>
+                  {values.map((value) =>
+                    typeof value === "string" ? (
+                      <p key={value}>{value}</p>
+                    ) : (
+                      <p
+                        key={value.title}
+                        className={clsx(value.perfect && "perfect")}
+                      >
+                        {value.title}
+                      </p>
+                    ),
+                  )}
+                </div>
+              ) : null;
+            })}
         </>
       ) : (
         void 0
