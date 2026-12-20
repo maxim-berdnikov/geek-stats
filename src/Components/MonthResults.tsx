@@ -12,6 +12,7 @@ export const Categories: Record<Category, string> = {
   games: "Игры",
   books: "Книги",
   audiobooks: "Аудиокниги",
+  drop: "Бросил",
 };
 
 export const isCategoriesKey = (

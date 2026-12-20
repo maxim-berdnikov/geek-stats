@@ -61,6 +61,10 @@ const colors = {
     line: "#E3F500",
     bg: "#F1FA7F",
   },
+  drop: {
+    line: "#E3F500",
+    bg: "#F1FA7F",
+  },
 };
 
 const showedData = Object.keys(colors).map((key) =>

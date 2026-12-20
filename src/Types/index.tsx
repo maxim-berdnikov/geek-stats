@@ -7,5 +7,6 @@ export type MonthProps = {
     games?: { title: string; perfect?: boolean }[];
     books?: string[];
     audiobooks?: string[];
+    drop?: string[];
   };
 };
