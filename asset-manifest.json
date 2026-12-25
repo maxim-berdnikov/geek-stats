@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/geek-stats/static/css/main.4c3f5a78.css",
-    "main.js": "/geek-stats/static/js/main.de9af861.js",
+    "main.css": "/geek-stats/static/css/main.d17702f8.css",
+    "main.js": "/geek-stats/static/js/main.e9be8240.js",
     "index.html": "/geek-stats/index.html",
-    "main.4c3f5a78.css.map": "/geek-stats/static/css/main.4c3f5a78.css.map",
-    "main.de9af861.js.map": "/geek-stats/static/js/main.de9af861.js.map"
+    "main.d17702f8.css.map": "/geek-stats/static/css/main.d17702f8.css.map",
+    "main.e9be8240.js.map": "/geek-stats/static/js/main.e9be8240.js.map"
   },
   "entrypoints": [
-    "static/css/main.4c3f5a78.css",
-    "static/js/main.de9af861.js"
+    "static/css/main.d17702f8.css",
+    "static/js/main.e9be8240.js"
   ]
 }
