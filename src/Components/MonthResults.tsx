@@ -1,6 +1,5 @@
 import React from "react";
 import { MonthProps } from "../Types";
-import { DB } from "./DB";
 import clsx from "classnames";
 
 type Category = keyof MonthProps["content"];
@@ -30,13 +29,15 @@ export const getTitle = (key: string) => {
 };
 
 export const MonthResults = ({
+  data,
   selectedMonth,
   handleBack,
 }: {
+  data: MonthProps[];
   selectedMonth: string;
   handleBack: () => void;
 }) => {
-  const currentMonth: MonthProps = DB.filter(
+  const currentMonth: MonthProps = data.filter(
     (month) => month.month === selectedMonth,
   )[0];
 

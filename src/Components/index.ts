@@ -1,4 +1,5 @@
 import { ChartElement } from "./ChartElement";
 import { MonthList } from "./MonthList";
+import { AllMonths } from "./AllMonths";
 
-export { ChartElement, MonthList };
+export { ChartElement, MonthList, AllMonths };

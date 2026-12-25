@@ -9,8 +9,8 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
-import { DB } from "./DB";
 import { Line } from "react-chartjs-2";
+import { MonthProps } from "../Types";
 import { getTitle, isCategoriesKey } from "./MonthResults";
 
 ChartJS.register(
@@ -29,10 +29,6 @@ const options = {
     legend: {
       position: "top",
     },
-    // title: {
-    //   display: true,
-    //   text: "Chart.js Line Chart"
-    // }
   },
 };
 
@@ -62,31 +58,26 @@ const colors = {
     bg: "#F1FA7F",
   },
   drop: {
-    line: "#E3F500",
-    bg: "#F1FA7F",
+    line: "#999999",
+    bg: "#CCCCCC",
   },
 };
 
-const showedData = Object.keys(colors).map((key) =>
-  isCategoriesKey(key)
-    ? {
-        label: getTitle(key),
-        data: DB.map((month) => month.content[key]?.length || 0),
-        borderColor: colors[key].line,
-        backgroundColor: colors[key].bg,
-      }
-    : [],
-);
-
-const labels = DB.map((month) => month.month);
-
-export const data = {
-  labels,
-  datasets: showedData,
-};
-
-export const ChartElement = () => {
+export const ChartElement = ({ data }: { data: MonthProps[] }) => {
   const [isOpen, setIsOpen] = useState(false);
+
+  const showedData = Object.keys(colors).map((key) =>
+    isCategoriesKey(key)
+      ? {
+          label: getTitle(key),
+          data: data.map((month) => month.content[key]?.length || 0),
+          borderColor: colors[key].line,
+          backgroundColor: colors[key].bg,
+        }
+      : [],
+  );
+
+  const labels = data.map((month) => month.month);
 
   return (
     <React.Fragment>
@@ -96,7 +87,7 @@ export const ChartElement = () => {
       {isOpen && (
         <div className="canvas-container">
           {/* @ts-ignore */}
-          <Line options={options} data={data} />
+          <Line options={options} data={{ labels, datasets: showedData }} />
         </div>
       )}
     </React.Fragment>
